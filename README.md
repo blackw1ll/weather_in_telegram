@@ -10,9 +10,9 @@ written with couriers and drivers in mind: road conditions, rain gear, visibilit
 Example post (one of the two blocks):
 
 ```
-Прогноз погоди у Варшаві:
+Weather forecast for Warsaw:
 
-🕒 **Прогноз на 12:00 - 15:00**
+🕒 **Forecast for 12:00 - 15:00**
 🌧️ Light rain! The city gets a free car wash. Watch out, the asphalt is extra slippery.
 🌡️ 9°C | 💨 Wind: 4 m/s, gusts up to 8 m/s
 ```
@@ -80,13 +80,12 @@ WantedBy=multi-user.target
 Everything is in `weatherForChannel.py`:
 
 - **Schedule and time zone:** the `schedule.every().day.at(...)` lines at the bottom.
-- **City name in the header:** `FormatForecastForToday()` (currently Warsaw, in Ukrainian).
+- **City name in the header:** `FormatForecastForToday()` (currently Warsaw).
 - **Messages:** the `MESSAGE_TEMPLATES` dictionary. Placeholders: `{description}`, `{temp}`,
   `{feels_like}`, `{wind_speed}`, `{wind_gust}`, `{pop}`, `{visibility}`, `{time}`.
 
 ## Known limitations
 
-- The header is in Ukrainian and the messages are in English.
 - The forecast headers use `**bold**`, but posts are sent without a parse mode, so Telegram shows those asterisks as is.
 - The script prints the full API request URL, including the OpenWeatherMap key, to the console.
   Don't share its logs.

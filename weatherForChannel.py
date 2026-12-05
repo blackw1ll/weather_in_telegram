@@ -152,25 +152,25 @@ def formatSingleBlock(forecast_data):
 def FormatForecastForToday():
     data = SelectForecastForToday()
     if not data or len(data) < 2:
-        return "Не вдалося отримати прогноз погоди."
+        return "Could not get the weather forecast."
     data1 = data[0]
     data2 = data[1]
     start_time1_str = data1['dt_txt'].split(' ')[1][:5] 
     start_dt1 = datetime.fromisoformat(data1['dt_txt']) 
     end_dt1 = start_dt1 + timedelta(hours=3)
     end_time1_str = end_dt1.strftime('%H:%M') 
-    header1 = f"🕒 **Прогноз на {start_time1_str} - {end_time1_str}**\n"
+    header1 = f"🕒 **Forecast for {start_time1_str} - {end_time1_str}**\n"
     body1 = formatSingleBlock(data1)
     
     start_time2_str = data2['dt_txt'].split(' ')[1][:5] 
     start_dt2 = datetime.fromisoformat(data2['dt_txt'])
     end_dt2 = start_dt2 + timedelta(hours=3)
     end_time2_str = end_dt2.strftime('%H:%M')
-    header2 = f"🕒 **Прогноз на {start_time2_str} - {end_time2_str}**\n"
+    header2 = f"🕒 **Forecast for {start_time2_str} - {end_time2_str}**\n"
     body2 = formatSingleBlock(data2)
     
     final_report = (
-        "Прогноз погоди у Варшаві:\n\n"
+        "Weather forecast for Warsaw:\n\n"
         f"{header1}{body1}"
         "\n\n"
         f"{header2}{body2}"
