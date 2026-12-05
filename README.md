@@ -13,8 +13,8 @@ Example post (one of the two blocks):
 Прогноз погоди у Варшаві:
 
 🕒 **Прогноз на 12:00 - 15:00**
-🌧️ **Light rain!** The city is getting a free car wash. Be careful, the asphalt is extra slippery.
-🌡️ **9°C** | 💨 Wind: 4 m/s with gusts up to **8 m/s**
+🌧️ Light rain! The city gets a free car wash. Watch out, the asphalt is extra slippery.
+🌡️ 9°C | 💨 Wind: 4 m/s, gusts up to 8 m/s
 ```
 
 ## Features
@@ -87,7 +87,7 @@ Everything is in `weatherForChannel.py`:
 ## Known limitations
 
 - The header is in Ukrainian and the messages are in English.
-- Messages use `**bold**`, but they are sent without a parse mode, so Telegram shows the asterisks as is.
+- The forecast headers use `**bold**`, but posts are sent without a parse mode, so Telegram shows those asterisks as is.
 - The script prints the full API request URL, including the OpenWeatherMap key, to the console.
   Don't share its logs.
 - If a forecast entry has no wind gust value, formatting fails for that post.
